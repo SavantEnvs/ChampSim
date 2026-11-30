@@ -1,0 +1,11 @@
+project: savantenvs/ChampSim
+target: champsim-xz
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/champsim-xz/testsuite
+cmds:
+  # champsim_launch copies @@ to a scratch input.xz (ChampSim picks the decompressor by suffix) and
+  # runs upstream's main() on it in-process: champsim --hide-heartbeat <scratch>/input.xz
+  # An input without the xz magic (e.g. the *.raw seeds) is xz-compressed first, with small settings.
+  - cmd: /mayhem/bin/champsim_launch xz @@
+    timeout: 30

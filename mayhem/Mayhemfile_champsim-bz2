@@ -1,0 +1,11 @@
+project: savantenvs/ChampSim
+target: champsim-bz2
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/champsim-bz2/testsuite
+cmds:
+  # champsim_launch copies @@ to a scratch input.bz2 (ChampSim picks the decompressor by suffix) and
+  # runs upstream's main() on it in-process: champsim --hide-heartbeat <scratch>/input.bz2
+  # An input without the bz2 magic (e.g. the *.raw seeds) is bz2-compressed first, with small settings.
+  - cmd: /mayhem/bin/champsim_launch bz2 @@
+    timeout: 30

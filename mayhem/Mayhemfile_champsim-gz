@@ -1,0 +1,10 @@
+project: savantenvs/ChampSim
+target: champsim-gz
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/champsim-gz/testsuite
+cmds:
+  # champsim_launch copies @@ to a scratch input.gz (ChampSim picks the decompressor by suffix) and
+  # runs upstream's main() on it in-process: champsim --hide-heartbeat <scratch>/input.gz
+  - cmd: /mayhem/bin/champsim_launch gz @@
+    timeout: 30

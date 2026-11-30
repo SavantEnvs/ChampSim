@@ -1,0 +1,8 @@
+project: savantenvs/ChampSim
+target: cvp2champsim
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/cvp2champsim/testsuite
+cmds:
+  - cmd: /mayhem/bin/cvp2champsim @@
+    timeout: 10

@@ -1,0 +1,9 @@
+{
+  "_description": "mayhem: a second ChampSim build that compiles in the non-default modules, so they are fuzzed too. Unlisted keys take ChampSim's defaults.",
+  "executable_name": "champsim_mods",
+  "ooo_cpu": [ { "branch_predictor": "hashed_perceptron", "btb": "basic_btb" } ],
+  "L1I": { "prefetcher": "next_line", "replacement": "lru" },
+  "L1D": { "prefetcher": "ip_stride", "replacement": "srrip" },
+  "L2C": { "prefetcher": "spp_dev", "replacement": "ship" },
+  "LLC": { "prefetcher": "va_ampm_lite", "replacement": "drrip" }
+}

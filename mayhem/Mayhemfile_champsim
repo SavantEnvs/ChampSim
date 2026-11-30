@@ -1,0 +1,8 @@
+project: savantenvs/ChampSim
+target: champsim
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/champsim/testsuite
+cmds:
+  - cmd: /mayhem/bin/champsim --hide-heartbeat @@
+    timeout: 10
